@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Heena ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #0d0d11, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+        color: white;
+        position: relative;
+    }
+
+    /* Moon */
+    .moon {
+        position: absolute;
+        top: 10%;
+        right: 15%;
+        width: 110px;
+        height: 110px;
+        background: radial-gradient(circle, #fff, #ddd);
+        border-radius: 50%;
+        box-shadow: 0 0 30px #ffffffa8, inset 0 0 20px #fff;
+        opacity: 0.9;
+        transition: transform 0.3s ease;
+        pointer-events: none;
+    }
+
+    /* Floating sparkles */
+    .star {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh); opacity: 0.5; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+        animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Heart Hold Button */
+    .heart {
+        font-size: 80px;
+        color: #ff6f8d;
+        text-shadow: 0 0 20px #ff6f8c, 0 0 40px #ff6f8c;
+        cursor: pointer;
+        animation: gentlePulse 3s infinite;
+        user-select: none;
+    }
+
+    @keyframes gentlePulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+        100% { transform: scale(1); }
+    }
+
+    .holdText {
+        opacity: 0.7;
+        font-size: 0.9rem;
+        margin-top: 8px;
+    }
+
+    .msg, .gn, .kiss-btn {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: 0.8s ease;
+    }
+
+    .show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .msg {
+        font-size: 1.25rem;
+        margin-top: 20px;
+        padding: 0 20px;
+        line-height: 1.5;
+    }
+
+    .gn {
+        font-size: 1.5rem;
+        margin-top: 10px;
+        color: #ff9fb4;
+        text-shadow: 0 0 10px #ff7999;
+    }
+
+    /* Kisses Button */
+    .kiss-btn {
+        margin-top: 25px;
+        padding: 12px 26px;
+        background: #ff5f7e;
+        border: none;
+        border-radius: 35px;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ff5f7ecc;
+    }
+
+    /* Floating kisses */
+    .kiss {
+        position: absolute;
+        font-size: 26px;
+        animation: kissFly 2s ease-out forwards;
+    }
+
+    @keyframes kissFly {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-140px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="moon" id="moon"></div>
+
+<div class="container">
+    <div class="heart" id="heart">❤</div>
+    <div class="holdText">Hold to unlock</div>
+
+    <p class="msg" id="message">
+        Heena… every night has its stars,  
+        but mine has your name woven through every single one.  
+        You make my world softer just by being in it. ❤️
+    </p>
+
+    <p class="gn" id="goodnight">
+        Good night, Heena.  
+        Sleep warm, dream pretty…  
+        and please remember — someone's heart drifts toward you a little more tonight. 🌙💗
+    </p>
+
+    <button class="kiss-btn" id="kissBtn">Send Kisses 💋</button>
+</div>
+
+<script>
+    /* Hold to unlock */
+    const heart = document.getElementById("heart");
+    const msg = document.getElementById("message");
+    const gn = document.getElementById("goodnight");
+    const kissBtn = document.getElementById("kissBtn");
+
+    let holdTimer;
+
+    heart.addEventListener("mousedown", startHold);
+    heart.addEventListener("touchstart", startHold);
+
+    heart.addEventListener("mouseup", cancelHold);
+    heart.addEventListener("mouseleave", cancelHold);
+    heart.addEventListener("touchend", cancelHold);
+
+    function startHold() {
+        holdTimer = setTimeout(() => {
+            msg.classList.add("show");
+            setTimeout(() => gn.classList.add("show"), 800);
+            setTimeout(() => kissBtn.classList.add("show"), 1600);
+        }, 1200); // Hold 1.2s to reveal
+    }
+
+    function cancelHold() {
+        clearTimeout(holdTimer);
+    }
+
+    /* Send Kisses */
+    kissBtn.addEventListener("click", () => {
+        const kiss = document.createElement("div");
+        kiss.classList.add("kiss");
+        kiss.innerHTML = "💋";
+        kiss.style.left = Math.random() * 80 + "vw";
+        kiss.style.top = "70vh";
+        document.body.appendChild(kiss);
+
+        setTimeout(() => kiss.remove(), 2000);
+    });
+
+    /* Stars */
+    function createStar() {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        document.body.appendChild(star);
+
+        const size = Math.random() * 3 + 2;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = Math.random() * 5 + 4 + "s";
+
+        setTimeout(() => star.remove(), 9000);
+    }
+    setInterval(createStar, 150);
+
+    /* Moon parallax */
+    const moon = document.getElementById("moon");
+
+    window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        moon.style.transform = `translate(${x}px, ${y}px)`;
+    });
+</script>
+
+</body>
+</html>
+
